@@ -64,6 +64,7 @@ class CSP:
         self.constraint_relation = constraints
         self.curr_domains = None
         self.nassigns = 0
+        self.nbacktracks = 0
         self.nchecks = 0
 
     def constraints(self, A, a, B, b):
@@ -187,20 +188,112 @@ def unordered_domain_values(var, assignment, csp):
     return csp.choices(var)
 
 
+class ArcQueue(dict):
+    """An insertion-ordered set of arcs, the queue of AC3, AC3b and AC4 when no
+    heuristic orders it: pop returns the arc added last. Unlike a set, its order
+    does not depend on the hash of the variables, so the checks counted and the
+    order of the prunings are the same in every run (whatever PYTHONHASHSEED)."""
+
+    def __init__(self, arcs=()):
+        super().__init__((arc, None) for arc in arcs)
+
+    def add(self, arc):
+        self[arc] = None
+
+    def pop(self):
+        return self.popitem()[0]
+
+    def discard(self, arc):
+        super().pop(arc, None)
+
+def no_arc_heuristic(csp, queue):
+    """Return the arc queue unchanged (no ordering heuristic for AC3)."""
+    return queue
+
+def AC3(csp, queue=None, removals=None, arc_heuristic=no_arc_heuristic):
+    """[Figure 6.3]"""
+    queue = ArcQueue((Xi, Xk) for Xi in csp.variables for Xk in csp.neighbors[Xi]) if queue is None \
+        else ArcQueue(queue)
+    csp.support_pruning()
+    queue = arc_heuristic(csp, queue)
+    checks = 0
+    while queue:
+        (Xi, Xj) = queue.pop()
+        revised, checks = revise(csp, Xi, Xj, removals, checks)
+        if revised:
+            if not csp.curr_domains[Xi]:
+                return False, checks  # CSP is inconsistent
+            for Xk in csp.neighbors[Xi]:
+                if Xk != Xj:
+                    queue.add((Xk, Xi))
+    return True, checks
+
+def revise(csp, Xi, Xj, removals, checks=0):
+    """Return true if we remove a value."""
+    revised = False
+    for x in csp.curr_domains[Xi][:]:
+        # If Xi=x conflicts with Xj=y for every possible y, eliminate Xi=x
+        # if all(not csp.constraints(Xi, x, Xj, y) for y in csp.curr_domains[Xj]):
+        conflict = True
+        for y in csp.curr_domains[Xj]:
+            if csp.constraints(Xi, x, Xj, y):
+                conflict = False
+            checks += 1
+            if not conflict:
+                break
+        if conflict:
+            csp.prune(Xi, x, removals)
+            revised = True
+    return revised, checks
+
+def mrv(assignment, csp):
+    """Minimum-remaining-values heuristic."""
+    return min([v for v in csp.variables if v not in assignment],
+                             key=lambda var: num_legal_values(csp, var, assignment))
+
+def num_legal_values(csp, var, assignment):
+    """Count currently legal choices, including when no inference prunes domains."""
+    return count(csp.nconflicts(var, val, assignment) == 0 for val in csp.choices(var))
+
+def forward_checking(csp, var, value, assignment, removals):
+    """Prune neighbor values inconsistent with var=value."""
+    csp.support_pruning()
+    for B in csp.neighbors[var]:
+        if B not in assignment:
+            for b in csp.curr_domains[B][:]:
+                if not csp.constraints(var, value, B, b):
+                    csp.prune(B, b, removals)
+            if not csp.curr_domains[B]:
+                return False
+    return True
+
+def mac(csp, var, value, assignment, removals, constraint_propagation=AC3):
+    """Maintain arc consistency: False if propagating var=value wipes out a domain."""
+    consistent, _ = constraint_propagation(csp, [(X, var) for X in csp.neighbors[var]], removals)
+    return consistent
+
+
 def no_inference(csp, var, value, assignment, removals):
     """The default inference step for backtracking: do nothing and always succeed."""
     return True
 
 
 def backtracking_search(csp, select_unassigned_variable=first_unassigned_variable,
-                        order_domain_values=unordered_domain_values, inference=no_inference):
+                        order_domain_values=unordered_domain_values, inference=no_inference,
+                        check_timeout=None):
     """[Figure 6.5]"""
 
+    def check():
+        if check_timeout is not None:
+            check_timeout()
+
     def backtrack(assignment):
+        check()
         if len(assignment) == len(csp.variables):
             return assignment
         var = select_unassigned_variable(assignment, csp)
         for value in order_domain_values(var, assignment, csp):
+            check()
             if 0 == csp.nconflicts(var, value, assignment):
                 csp.assign(var, value, assignment)
                 removals = csp.suppose(var, value)
@@ -209,10 +302,13 @@ def backtracking_search(csp, select_unassigned_variable=first_unassigned_variabl
                     if result is not None:
                         return result
                 csp.restore(removals)
+        check()
         csp.unassign(var, assignment)
+        csp.nbacktracks += 1
         return None
 
     result = backtrack({})
     assert result is None or csp.goal_test(result)
+    check()
     return result
 

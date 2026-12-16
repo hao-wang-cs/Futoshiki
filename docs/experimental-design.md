@@ -24,13 +24,21 @@ Use identical instances, deterministic value ordering (ascending), and a consist
 
 | Metric | Definition |
 | --- | --- |
-| Runtime | Wall-clock seconds spent in the solver, measured with a monotonic high-resolution clock |
-| Assignments | Number of search assignments, not just final grid cells |
-| Backtracks | Number of failed recursive search states returning to their caller; implement and document consistently |
-| Status | Solved, timeout, unsatisfiable, invalid solution, or error |
+| Runtime | `perf_counter()` seconds around AIMA search; includes variable/value ordering, inference, deadline/counter overhead and AIMA final goal checking; excludes CSP construction, file loading, grid conversion, independent validation and output |
+| Assignments | Calls to `CSP.assign` after a value passes the assignment-conflict check, including explicitly visited givens and repeated assignments; excludes rejected candidates and inferred domain reductions |
+| Backtracks | Exhausted recursive search states returning `None`, including an exhausted root; inference failure alone does not increment the count; timeout-unwound frames do not count |
+| Status | API returns `solved`, `timeout`, or `unsatisfiable`; invalid solutions raise `RuntimeError`, other errors propagate and must be recorded as errors by the future experiment runner |
 | Solve rate | Valid solved runs divided by all attempted runs |
 
-AIMA's assignment counter can be used after verifying its semantics. Add consistent backtrack instrumentation rather than guessing from assignment counts.
+### Implemented Phase 3 controls
+
+The six configurations in the root README use identical measurement code and ascending value ordering. MRV breaks ties in row-major order and counts values consistent with the current assignment even when no inference is enabled. AIMA's original domain-length shortcut is unsuitable for that case because `suppose` initializes domain storage without pruning neighbors. Default ordering remains fixed row-major.
+
+Forward Checking is the pinned AIMA implementation. MAC is AIMA's MAC calling AIMA AC-3 with `no_arc_heuristic` and the insertion-ordered `ArcQueue`. This avoids a third-party sorted-set dependency. No initial arc-consistency pass is performed. Propagation after every assignment is included in search timing. See the [complete local modification record](../src/futoshiki/_vendor/aima/README.md).
+
+`solve_with_metrics` builds fresh CSP state outside the timed section. A missing timeout means unlimited search; a finite nonnegative seconds limit starts with the timed search, and zero times out before assignments. Cooperative checks occur during search and constraint evaluation, including MRV and propagation; unchecked operations can overshoot the limit. The result retains partial counters and elapsed time on timeout, discards partial assignments and never labels that run unsatisfiable. A completed root exhaustion counts as one backtrack; an interrupted root does not.
+
+No seeds are required for these deterministic configurations: the MRV random tie-break was removed. Future dataset-generation seeds and environment metadata must still be recorded. The development fixture checks are correctness verification, not formal benchmarking. No experimental timeout/repetition policy has been selected yet.
 
 ## Raw data schema
 

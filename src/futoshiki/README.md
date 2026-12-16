@@ -3,14 +3,13 @@
 Implemented modules:
 
 - `model.py`: load puzzle instances and build the AIMA CSP representation.
-- `solver.py`: baseline AIMA backtracking, fixed row-major variables and ascending values, with no inference.
+- `solver.py`: six AIMA backtracking configurations, fresh state, ascending values, deterministic MRV, search metrics and cooperative timeouts.
 - `validation.py`: independently verify a completed grid.
-- `__main__.py`: command-line loading, solving and output.
+- `__main__.py`: command-line loading, configuration/timeout selection, status, metrics and validated-grid output.
 - `_vendor/aima/`: pinned CSP subset with its source record and MIT license.
 
 Future modules and features (not implemented):
 
-- MRV, FC, MAC and experimental counter collection.
 - `generate.py`: generate reproducible puzzle instances.
 - `experiments.py`: run controlled comparisons and write raw CSV results.
 - `plot_results.py`: generate figures from recorded data.

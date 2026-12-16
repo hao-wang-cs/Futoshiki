@@ -63,7 +63,7 @@ python -m pip install -r requirements.txt
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The baseline and tests use only the Python standard library; `requirements.txt` currently installs no third-party packages. A minimal MIT-licensed AIMA Python subset is included in the repository at exact revision `f2b817e70b5f52dbb1cdc35cf5aff209779ead77`. See the [source, dependency, license and modification record](src/futoshiki/_vendor/aima/README.md). Python 3.9+ is the syntax target; execution has been tested on Python 3.14.7.
+The solver and tests use only the Python standard library; `requirements.txt` currently installs no third-party packages. A minimal MIT-licensed AIMA Python subset is included in the repository at exact revision `f2b817e70b5f52dbb1cdc35cf5aff209779ead77`. See the [source, dependency, license and modification record](src/futoshiki/_vendor/aima/README.md). Python 3.9+ is the syntax target; execution has been tested on Python 3.14.7.
 
 ## Solve a puzzle
 
@@ -73,24 +73,35 @@ From the repository root with the virtual environment active:
 PYTHONPATH=src python -m futoshiki data/puzzles/example_5x5.json
 ```
 
-The command prints a solution only after independent validation. It exits with status 0 on success, 1 for an unsatisfiable puzzle, and 2 for a file or input-format error. The example produces:
+Select any configuration and optionally set a search deadline in seconds:
 
-```text
-example_5x5: solved; independent validation passed.
-1 2 3 4 5
-2 1 4 5 3
-3 4 5 1 2
-5 3 1 2 4
-4 5 2 3 1
+```bash
+PYTHONPATH=src python -m futoshiki data/puzzles/example_5x5.json --configuration BT-MRV-MAC --timeout 10
+PYTHONPATH=src python -m futoshiki --help
 ```
+
+Configuration names are `BT`, `BT-FC`, `BT-MAC`, `BT-MRV`, `BT-MRV-FC`, and `BT-MRV-MAC`, as listed above. `BT` is the default. All use ascending numeric values, including after domain restoration. Default variables are selected in row-major order; MRV chooses the fewest currently legal values with row-major ties. FC uses AIMA Forward Checking; MAC uses AIMA MAC with AC-3 and its deterministic insertion-ordered arc queue, without a domain-priority arc heuristic. There is no initial propagation pass; inference runs after each search assignment.
+
+The CLI prints status, configuration, elapsed seconds, assignments, and backtracks. A solved grid is printed only after independent validation. Exit codes are 0 for solved, 1 for unsatisfiable, 2 for a file/input/option error, and 3 for timeout. An omitted timeout means unlimited search; zero immediately times out. Negative and nonfinite limits are rejected.
+
+Search measurements use the same instrumentation in every configuration:
+
+- **Elapsed seconds:** `time.perf_counter()` wall-clock duration of AIMA search, including ordering, inference, deadline/counter overhead and AIMA's final goal assertion. Excludes CSP construction, loading, grid conversion, independent validation and printing.
+- **Assignments:** AIMA `CSP.assign` calls after a value passes the current-assignment conflict check. Includes givens when explicitly visited and repeated assignments to a cell. Conflict-rejected candidates and propagation-only domain reductions do not count.
+- **Backtracks:** exhausted recursive search states returning `None`, including an exhausted root. A failed inference/value attempt is not separately counted; if all attempts fail, that search state counts once. A timeout exception does not count interrupted states as backtracks.
+- **Status:** `solved` (independently validated), `unsatisfiable` (exhaustive search), or `timeout` (deadline reached, with partial counters and no grid). Invalid returned solutions raise `RuntimeError`; unexpected exceptions propagate rather than being labeled unsatisfiable.
+
+Timeouts are cooperative: checked at recursive entry, before candidate values, before exhausted-state returns, during constraint checks (including inference), and after AIMA search/goal checking. They are not strict operating-system kill deadlines and can overshoot during unchecked Python operations. Timeouts discard the run's CSP; the next run always builds fresh state.
 
 `model.load_puzzle(path)` reads the existing JSON format and checks its structure, coordinate bounds, integer values and adjacency. Malformed puzzles raise `ValueError`; file errors propagate as `OSError`. Contradictory constraints are accepted as structurally valid puzzles so search can report unsatisfiability.
 
 `model.build_csp(puzzle)` builds an AIMA `CSP` with `(row, column)` variables, domains `1..N`, singleton domains for givens, and every other cell in the same row or column as a neighbor. The binary constraint callback combines pairwise `!=` with any specified strict inequality, checking either argument order. All neighboring inequalities already join row or column peers.
 
-`solver.solve(puzzle)` constructs fresh CSP state and calls AIMA's backtracking search with fixed row-major variables, ascending value ordering, and no inference. It returns a grid or `None` if search exhausts all possibilities. `validation.validate_solution(puzzle, grid)` independently checks shape, integer range, row and column permutations, givens and inequalities without consulting the CSP or AIMA. A returned invalid grid raises `RuntimeError` in the solver.
+`solver.solve_with_metrics(puzzle, configuration="BT", timeout_seconds=None)` returns a `SolveResult` containing `configuration`, `timeout_seconds`, `status`, `grid`, `elapsed_seconds`, `assignments`, and `backtracks`. The grid is `None` unless solved. Each call builds a fresh CSP, including fresh domains, counters and deadline state. `solver.solve(puzzle)` remains the baseline compatibility API returning a validated grid or `None`.
 
-Tests cover loading, malformed inputs, representation, both inequality directions, valid and invalid solutions, fresh search state, deterministic solving, and unsatisfiable givens and inequalities.
+`validation.validate_solution(puzzle, grid)` independently checks shape, integer range, row and column permutations, givens and inequalities without consulting the CSP or AIMA.
+
+Tests cover loading and modeling, independent validation, all six configurations, hand-counted metrics, unsatisfiability, option validation, cooperative timeouts with partial counters, repeat-run isolation, ordering/propagation behavior, CLI exit codes and determinism across hash seeds. Run them with the command in Getting started.
 
 ## Reproducibility
 
@@ -98,7 +109,9 @@ Keep puzzle instances, seeds, algorithm settings, raw measurements, and the Pyth
 
 ## Project status
 
-Phases 1 & 2 implement loading, the CSP model, baseline backtracking and independent validation. The included example puzzle has been solved and validated; it remains a development fixture with no uniqueness claim. MRV, FC, MAC, puzzle generation, benchmark datasets, measurements and final analysis remain pending. Baseline search is exhaustive and recursive, with no timeout or scalability guarantee for large puzzles. No experimental results are generated in this phase.
+Phases 1–3 implement loading, the CSP model, six AIMA search configurations, metrics, configurable timeouts, CLI selection and independent validation. All configurations have solved and independently validated the development example; it has no uniqueness claim. The 31-test suite passed on Python 3.14.7. Python 3.9+ remains a syntax target, not a tested compatibility matrix.
+
+Search remains recursive and may hit Python's recursion limit on large puzzles. Cooperative deadline checks and instrumentation add overhead; runtime is not deterministic even when grids and counters are. Dataset generation, formal benchmarking, experiment recording/aggregation and final analysis remain pending. No full experimental dataset or benchmark results were generated in this phase.
 
 ## References and acknowledgments
 

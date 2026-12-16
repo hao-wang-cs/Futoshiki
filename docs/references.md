@@ -11,8 +11,8 @@ These are starting references, not the complete literature review. Import and ve
 
 ## Software record
 
-AIMA Python is vendored as a minimal CSP subset at revision `f2b817e70b5f52dbb1cdc35cf5aff209779ead77`. It includes the `CSP` class and baseline backtracking functions from `aima/csp.py`, plus two helpers from `aima/utils.py`. It is licensed under the MIT license, copyright (c) 2016 aima-python contributors. See the [complete source and modification record](../src/futoshiki/_vendor/aima/README.md) and [preserved license](../src/futoshiki/_vendor/aima/LICENSE). The subset requires no third-party dependencies.
+AIMA Python is vendored as a minimal CSP subset at revision `f2b817e70b5f52dbb1cdc35cf5aff209779ead77`. It includes the `CSP` class and backtracking, MRV, Forward Checking, MAC and AC-3 functions from `aima/csp.py`, plus two helpers from `aima/utils.py`. It is licensed under the MIT license, copyright (c) 2016 aima-python contributors. See the [complete source and modification record](../src/futoshiki/_vendor/aima/README.md) and [preserved license](../src/futoshiki/_vendor/aima/LICENSE). The subset requires no third-party dependencies.
 
 ## AI assistance
 
-Generative AI assisted with initial project scaffolding and documentation, and with Phase 1 & 2 AIMA integration, puzzle loading, CSP modeling, baseline solver, independent validator, correctness tests and usage documentation. The search algorithm is attributed upstream code. No experimental results or literature-review findings were generated during these phases.
+Generative AI assisted with initial project scaffolding and documentation, and with Phase 1 & 2 AIMA integration, puzzle loading, CSP modeling, baseline solver, independent validator, correctness tests and usage documentation. AI also assisted Phase 3 configuration integration, deterministic MRV adaptations, metric/deadline instrumentation, tests and documentation. Search and propagation algorithms are attributed upstream code with local modifications recorded. No experimental results or literature-review findings were generated during these phases; Phase 3 example runs were correctness checks only.
