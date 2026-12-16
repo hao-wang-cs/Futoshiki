@@ -52,7 +52,7 @@ All other pilot candidates had multiple solutions; none were unsatisfiable or bu
 
 Reproduction was checked on Python 3.14.7 using only the standard library. Use that Python version for byte-identical reproduction; sampling/shuffling behavior is not promised across every Python release. No timestamps, timings or machine-specific paths are serialized.
 
-Limitations: row/column/symbol permutation samples a restricted family of cyclic Latin squares, not all Latin squares uniformly. Uniqueness rejection further biases the sample toward puzzles readily verified within the budget. Exact duplicate instances are excluded, but puzzles equivalent under symmetry are not explicitly excluded. Five instances per cell is a small sample. Density labels do not establish that Hard takes longer than Medium or Easy, or that any configuration is superior. Formal difficulty and runtime remain to be studied; no formal benchmarking has been performed.
+Limitations: row/column/symbol permutation samples a restricted family of cyclic Latin squares, not all Latin squares uniformly. Uniqueness rejection further biases the sample toward puzzles readily verified within the budget. Exact duplicate instances are excluded, but puzzles equivalent under symmetry are not explicitly excluded. Five instances per cell is a small sample. Density labels do not establish that Hard takes longer than Medium or Easy, or that any configuration is superior. Formal difficulty remains to be studied; Phase 5 benchmark observations are recorded below.
 
 ## Controls
 
@@ -65,7 +65,7 @@ Use identical instances, deterministic value ordering (ascending), and a consist
 | Runtime | `perf_counter()` seconds around AIMA search; includes variable/value ordering, inference, deadline/counter overhead and AIMA final goal checking; excludes CSP construction, file loading, grid conversion, independent validation and output |
 | Assignments | Calls to `CSP.assign` after a value passes the assignment-conflict check, including explicitly visited givens and repeated assignments; excludes rejected candidates and inferred domain reductions |
 | Backtracks | Exhausted recursive search states returning `None`, including an exhausted root; inference failure alone does not increment the count; timeout-unwound frames do not count |
-| Status | API returns `solved`, `timeout`, or `unsatisfiable`; invalid solutions raise `RuntimeError`, other errors propagate and must be recorded as errors by the future experiment runner |
+| Status | API returns `solved`, `timeout`, or `unsatisfiable`; invalid solutions raise `RuntimeError`, other errors propagate and must be recorded as errors by the experiment runner |
 | Solve rate | Valid solved runs divided by all attempted runs |
 
 ### Implemented Phase 3 controls
@@ -76,11 +76,11 @@ Forward Checking is the pinned AIMA implementation. MAC is AIMA's MAC calling AI
 
 `solve_with_metrics` builds fresh CSP state outside the timed section. A missing timeout means unlimited search; a finite nonnegative seconds limit starts with the timed search, and zero times out before assignments. Cooperative checks occur during search and constraint evaluation, including MRV and propagation; unchecked operations can overshoot the limit. The result retains partial counters and elapsed time on timeout, discards partial assignments and never labels that run unsatisfiable. A completed root exhaustion counts as one backtrack; an interrupted root does not.
 
-No seeds are required for these deterministic configurations: the MRV random tie-break was removed. Future dataset-generation seeds and environment metadata must still be recorded. The development fixture checks are correctness verification, not formal benchmarking. No experimental timeout/repetition policy has been selected yet.
+No seeds are required for these deterministic configurations: the MRV random tie-break was removed. Future dataset-generation seeds and environment metadata must still be recorded. The development fixture checks are correctness verification, not formal benchmarking. Phase 5 freezes the timeout at 10 seconds and uses three repetitions.
 
 ## Raw data schema
 
-Suggested CSV columns: `puzzle_id,size,group,givens,inequalities,seed,configuration,repeat,timeout_seconds,elapsed_seconds,assignments,backtracks,status,valid_solution`.
+Implemented CSV columns: `puzzle_id,board_size,difficulty,givens,inequalities,configuration,variable_ordering,inference,repetition,elapsed_seconds,assignments,backtracks,status,solution_validation,error`. Seed and timeout are constant within an experiment and recorded in its environment JSON.
 
 Record missing counter values explicitly if a run terminates before they can be captured. Never silently drop failed or timed-out runs. Report timed-out counts separately from runtime summaries on solved instances.
 
@@ -91,3 +91,29 @@ Compare paired results on the same puzzles. Report runtime and search effort by 
 ## Planned figures
 
 Runtime by size/configuration, assignments or backtracks by configuration, and solve rate (if timeouts occur). Include units, sample counts and aggregation rules.
+
+## Phase 5 controlled benchmark
+
+The pre-formal decision is preserved in `results/protocol.json`. The pilot selected the first puzzle in each of the nine size/density groups, running all six configurations once (54 runs). It returned 53 valid solutions and one timeout (BT, futo-7-hard-01), with no invalid solutions or unexpected errors. The longest successful pilot run was 0.372068 seconds. Retain the provisional 10-second timeout: nearly all pilot runs finished well within it, while preserving baseline timeouts permits comparison of solve rate under a practical budget. The pilot is small and does not guarantee all formal runs will complete. No setting was adjusted after formal execution started.
+
+The formal schedule contains 45 × 6 × 3 = 810 runs. Build tuples in manifest order, configuration dictionary insertion order, then repetitions 1–3; apply one global `random.Random(452105).shuffle`. Runs execute sequentially in one Python process, without parallel solver workers or a warm-up stage. Pilot observations remain separate and never enter the formal CSV. Each call creates fresh CSP state; ascending values, row-major ties and no initial propagation remain as implemented in Phase 3.
+
+Run from the repository root:
+
+```bash
+PYTHONPATH=src python3 -m futoshiki.benchmark results/new-pilot --pilot
+PYTHONPATH=src python3 -m futoshiki.benchmark results/new-formal
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
+Use new output directories: existing experiments are never overwritten. Default settings are 10 seconds and seed 452105; `--timeout` and `--seed` support separately identified future experiments, not retrospective changes to this experiment. Python version and source/input SHA-256 digests are recorded for reproduction. Runtime observations will vary across machines and executions.
+
+Before any timed run the runner audits all 45 puzzles, including independent uniqueness checks, and loads inputs. Every returned grid is checked by the independent validator outside search timing, in addition to the solver's validation. Every row is flushed immediately. Unexpected exceptions, invalid grids, or unsatisfiable results are preserved as error observations and stop execution for investigation. Exceptions before metrics return use empty counter/time cells rather than invented measurements. A stopped experiment has no completion timestamp or summary. Timeout rows retain measured elapsed time and partial counters, with validation `not_returned`; they are censored observations, never successful solution times. Cooperative deadlines can overshoot slightly.
+
+On completion the runner rereads the CSV and checks its combination multiset against the entire expected schedule, rejecting duplicates, missing rows and unexpected combinations. Environment JSON records OS, Python, CPU, total physical memory and an available-memory snapshot (macOS `vm_stat`, including page size and free/inactive/purgeable page counts), Git HEAD and working tree status, exact source hashes, input hashes, UTC timestamps, timer, timeout, ordering and AIMA revision. Git HEAD identifies the dataset base because the benchmark was executed before the requested final commit; source hashes identify the uncommitted benchmark implementation precisely. Memory is a snapshot, not a guarantee during execution. System load, CPU frequency and other applications are not controlled. No CPU affinity or process isolation is used.
+
+Statistical comparisons, uncertainty estimates and publication figures are deferred to Phase 6. Density categories remain clue-count labels, not established difficulty rankings.
+
+### Preliminary observed results
+
+The completed formal CSV has all 810 distinct expected combinations exactly once: 807 valid solved runs, three timeouts, zero invalid solutions and zero unexpected errors. BT solved 132/135 runs; every other configuration solved 135/135. All three timeouts were BT on `futo-7-hard-01`, one in each repetition. The maximum successful BT duration was 5.344514 seconds. No formal settings changed. A separate Cartesian-product check confirmed complete coverage, valid status for every solved row, and agreement of the raw-file and source hashes. All 48 tests passed after completion. These descriptive observations do not establish broad performance rankings.

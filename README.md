@@ -32,9 +32,9 @@ The study aims to examine whether reducing the search effort also reduces runtim
 | BT-MAC | Fixed row-major | MAC |
 | BT-MRV-MAC | MRV | MAC |
 
-The dataset contains 45 verified unique puzzles: five per size (5×5, 6×6, 7×7) and density category (Easy, Medium, Hard). All six configurations will use these same instances. Evaluation will include runtime, assignment count, backtrack count, and solve rate. Category names describe clue density, not verified solving difficulty.
+The dataset contains 45 verified unique puzzles: five per size (5×5, 6×6, 7×7) and density category (Easy, Medium, Hard). All six configurations use these same instances. Evaluation will include runtime, assignment count, backtrack count, and solve rate. Category names describe clue density, not verified solving difficulty.
 
-See [experimental design](docs/experimental-design.md) for the proposed protocol and [puzzle format](data/puzzles/README.md) for the input schema.
+See [experimental design](docs/experimental-design.md) for the protocol and [puzzle format](data/puzzles/README.md) for the input schema.
 
 ## Repository structure
 
@@ -105,7 +105,7 @@ Tests cover loading and modeling, independent validation, all six configurations
 
 ## Reproducibility
 
-Keep puzzle instances, seeds, algorithm settings, raw measurements, and the Python/AIMA versions used for the final experiments. Store generated figures alongside the corresponding raw data. No benchmark values or performance conclusions are included until experiments have been run.
+Keep puzzle instances, seeds, algorithm settings, raw measurements, and the Python/AIMA versions used for the final experiments. Store generated figures alongside the corresponding raw data. Phase 5 preserves pilot and formal observations with environment metadata under `results/`.
 
 ## Generate and validate the dataset
 
@@ -133,12 +133,27 @@ The suite regenerates all 45 puzzles and compares all 46 JSON files byte for byt
 
 ## Project status
 
-Phases 1–4 implement loading, the CSP model, six AIMA search configurations, metrics, configurable timeouts, CLI selection, independent validation and reproducible dataset generation. All configurations have solved and independently validated the development example; that example remains outside the dataset and has no uniqueness claim. The dataset contains 45 puzzles with independently verified unique solutions. All 43 tests passed on Python 3.14.7. Python 3.9+ remains a syntax target, not a tested compatibility matrix.
+Phases 1–4 implement loading, the CSP model, six AIMA search configurations, metrics, configurable timeouts, CLI selection, independent validation and reproducible dataset generation. All configurations have solved and independently validated the development example; that example remains outside the dataset and has no uniqueness claim. The dataset contains 45 puzzles with independently verified unique solutions. All 48 tests passed on Python 3.14.7. Python 3.9+ remains a syntax target, not a tested compatibility matrix.
 
-Search remains recursive and may hit Python's recursion limit on large puzzles. Cooperative deadline checks and instrumentation add overhead; runtime is not deterministic even when grids and counters are. Formal benchmarking, experiment recording/aggregation and final analysis remain pending. No formal benchmark has been run. The small density-based dataset samples a restricted Latin-square family and does not establish difficulty rankings or broad generalizability.
+Search remains recursive and may hit Python's recursion limit on large puzzles. Cooperative deadline checks and instrumentation add overhead; runtime is not deterministic even when grids and counters are. Phase 5 implements sequential controlled benchmarking and records the complete formal experiment. Statistical analysis and final reporting remain pending. The small density-based dataset samples a restricted Latin-square family and does not establish difficulty rankings or broad generalizability.
 
 ## References and acknowledgments
 
 See [research references and software attribution](docs/references.md). The final report will include a full bibliography and a description of any generative AI assistance actually used.
 
 **Author:** Hao Wang
+
+## Run the controlled benchmark
+
+```bash
+PYTHONPATH=src python3 -m futoshiki.benchmark results/new-pilot --pilot
+PYTHONPATH=src python3 -m futoshiki.benchmark results/new-formal
+```
+
+The pilot uses nine puzzles × six configurations once. Formal defaults are all 45 verified puzzles × six configurations × three repetitions (810 runs), a 10-second cooperative search timeout and a globally shuffled run order with seed **452105**. Runs are sequential, with fresh CSP state, ascending values and row-major ties. Existing directories cannot be overwritten. Audit, loading, construction and independent validation are excluded from search timing. macOS execution needs permission to read CPU and memory information through `sysctl` and `vm_stat`.
+
+See [the frozen protocol](results/protocol.json), [pilot observations](results/pilot/raw.csv), [formal observations](results/formal/raw.csv), [environment](results/formal/environment.json) and [preliminary counts](results/formal/summary.json). All timeout rows are retained with partial counters and measured durations; exclude these censored observations from successful-runtime summaries. Unexpected solver results stop execution after preserving the error row. The runner verifies exact coverage by rereading the final CSV. See [experimental design](docs/experimental-design.md#phase-5-controlled-benchmark) for measurement definitions and reproduction limitations.
+
+Phase 5 implementation and documentation were developed with OpenAI Codex assistance; measurements were produced by actual local execution, without editing observations. Comprehensive analysis and figures are reserved for Phase 6.
+
+The completed formal experiment contains **810 runs: 807 solved, 3 timed out, 0 invalid solutions, and 0 unexpected errors**. Each expected puzzle/configuration/repetition combination occurs exactly once. All three timeouts are BT on `futo-7-hard-01` (one per repetition); the other five configurations each solved 135/135 runs. These are preliminary counts, not statistical evidence of general superiority.

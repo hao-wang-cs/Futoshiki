@@ -1,0 +1,21 @@
+{
+  "phase": 5,
+  "decision": "Frozen after pilot and before formal execution",
+  "dataset_base_commit": "bebd463",
+  "puzzles": 45,
+  "configurations": 6,
+  "repetitions": 3,
+  "expected_runs": 810,
+  "timeout_seconds": 10,
+  "execution_order_seed": 452105,
+  "execution": "sequential, one global shuffle of puzzle/configuration/repetition tuples",
+  "pilot_selection": "first (-01) puzzle in each of nine size/density groups, six configurations, one repetition",
+  "pilot_runs": 54,
+  "pilot_solved": 53,
+  "pilot_timeout": "BT on futo-7-hard-01",
+  "pilot_max_solved_seconds": 0.3720678339996084,
+  "timeout_decision": "Retain provisional 10 seconds. All other pilot runs finished below 0.373 seconds. Preserve censored baseline results to study solve rate within a fixed practical budget; complete uncensored solving is not required.",
+  "ordering": "ascending values; row-major variable ties",
+  "measurement": "Existing solver perf_counter search interval; dataset audit, construction and independent validation excluded",
+  "changes_after_formal_start": "none permitted"
+}
