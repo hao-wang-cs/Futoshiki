@@ -60,10 +60,37 @@ Python 3.9 or later is the initial development target. From the repository root:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
+PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The current tests check the example fixture only. Solver and experiment commands will be documented when implemented. The AIMA dependency and its exact revision must be recorded before experiments are run; it is not installed by this scaffold.
+The baseline and tests use only the Python standard library; `requirements.txt` currently installs no third-party packages. A minimal MIT-licensed AIMA Python subset is included in the repository at exact revision `f2b817e70b5f52dbb1cdc35cf5aff209779ead77`. See the [source, dependency, license and modification record](src/futoshiki/_vendor/aima/README.md). Python 3.9+ is the syntax target; execution has been tested on Python 3.14.7.
+
+## Solve a puzzle
+
+From the repository root with the virtual environment active:
+
+```bash
+PYTHONPATH=src python -m futoshiki data/puzzles/example_5x5.json
+```
+
+The command prints a solution only after independent validation. It exits with status 0 on success, 1 for an unsatisfiable puzzle, and 2 for a file or input-format error. The example produces:
+
+```text
+example_5x5: solved; independent validation passed.
+1 2 3 4 5
+2 1 4 5 3
+3 4 5 1 2
+5 3 1 2 4
+4 5 2 3 1
+```
+
+`model.load_puzzle(path)` reads the existing JSON format and checks its structure, coordinate bounds, integer values and adjacency. Malformed puzzles raise `ValueError`; file errors propagate as `OSError`. Contradictory constraints are accepted as structurally valid puzzles so search can report unsatisfiability.
+
+`model.build_csp(puzzle)` builds an AIMA `CSP` with `(row, column)` variables, domains `1..N`, singleton domains for givens, and every other cell in the same row or column as a neighbor. The binary constraint callback combines pairwise `!=` with any specified strict inequality, checking either argument order. All neighboring inequalities already join row or column peers.
+
+`solver.solve(puzzle)` constructs fresh CSP state and calls AIMA's backtracking search with fixed row-major variables, ascending value ordering, and no inference. It returns a grid or `None` if search exhausts all possibilities. `validation.validate_solution(puzzle, grid)` independently checks shape, integer range, row and column permutations, givens and inequalities without consulting the CSP or AIMA. A returned invalid grid raises `RuntimeError` in the solver.
+
+Tests cover loading, malformed inputs, representation, both inequality directions, valid and invalid solutions, fresh search state, deterministic solving, and unsatisfiable givens and inequalities.
 
 ## Reproducibility
 
@@ -71,7 +98,7 @@ Keep puzzle instances, seeds, algorithm settings, raw measurements, and the Pyth
 
 ## Project status
 
-Initial research scaffold. The CSP model, solver integration, benchmark dataset, experiments and final analysis are pending. The included example puzzle is a development fixture, not a benchmark or a claim of unique solvability.
+Phases 1 & 2 implement loading, the CSP model, baseline backtracking and independent validation. The included example puzzle has been solved and validated; it remains a development fixture with no uniqueness claim. MRV, FC, MAC, puzzle generation, benchmark datasets, measurements and final analysis remain pending. Baseline search is exhaustive and recursive, with no timeout or scalability guarantee for large puzzles. No experimental results are generated in this phase.
 
 ## References and acknowledgments
 

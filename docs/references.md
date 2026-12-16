@@ -9,10 +9,10 @@
 
 These are starting references, not the complete literature review. Import and verify the relevant papers from the existing literature review before final submission.
 
-## Software record (pending integration)
+## Software record
 
-Record the AIMA Python commit, relevant files, upstream license and local modifications here. Retain any required copyright and license notices. No upstream code is included in the initial scaffold.
+AIMA Python is vendored as a minimal CSP subset at revision `f2b817e70b5f52dbb1cdc35cf5aff209779ead77`. It includes the `CSP` class and baseline backtracking functions from `aima/csp.py`, plus two helpers from `aima/utils.py`. It is licensed under the MIT license, copyright (c) 2016 aima-python contributors. See the [complete source and modification record](../src/futoshiki/_vendor/aima/README.md) and [preserved license](../src/futoshiki/_vendor/aima/LICENSE). The subset requires no third-party dependencies.
 
 ## AI assistance
 
-Generative AI assisted with initial project scaffolding and drafting repository documentation. Update this record to reflect actual assistance during implementation, experimentation, literature review, and writing.
+Generative AI assisted with initial project scaffolding and documentation, and with Phase 1 & 2 AIMA integration, puzzle loading, CSP modeling, baseline solver, independent validator, correctness tests and usage documentation. The search algorithm is attributed upstream code. No experimental results or literature-review findings were generated during these phases.
