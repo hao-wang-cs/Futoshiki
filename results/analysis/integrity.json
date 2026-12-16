@@ -1,0 +1,14 @@
+{
+  "total_runs": 810,
+  "solved": 807,
+  "timed_out": 3,
+  "invalid_solutions": 0,
+  "unexpected_errors": 0,
+  "raw_sha256": "1172d5d61f04cbec65da295015b8788b7b0fb4be1855d54b7d24ce0b043f1bcf",
+  "protocol_sha256": "c93eadb1d298559c50052147e01ba2abbaa3210bcce22fb85df0ef8e689c2600",
+  "instance_configuration_pairs": 270,
+  "solved_counter_variations": {
+    "assignments": 0,
+    "backtracks": 0
+  }
+}

@@ -1,0 +1,5 @@
+# Reproducible Phase 6 outputs
+
+Generated from `../formal/raw.csv` using `PYTHONPATH=src python -m futoshiki.analysis` from the repository root. This command overwrites only derived analysis tables and figures. See `../../docs/results-analysis.md` for definitions, sample sizes, timeout handling and findings. `integrity.json` records the verified raw/protocol hashes and counts.
+
+CSV runtime units are seconds; rates and reductions are fractions. Empty numeric cells mean unavailable or undefined. `instances.csv` contains one row per puzzle/configuration (270), with solved-only repetition medians and explicit outcome counts. Summary tables operate on those puzzle medians, not independent repetitions. Paired rows list shared fully solved puzzles and per-puzzle effects; paired summaries include denominator sample sizes. Timeout-case rows retain all 18 original observations including censored durations and partial counters. Counter minima/maxima across all runs in the instance table include partial timeout counters and are not completed solution costs.

@@ -21,7 +21,7 @@ The study aims to examine whether reducing the search effort also reduces runtim
 - Reuse relevant algorithms from [AIMA Python](https://github.com/aimacode/aima-python), with upstream attribution and a recorded revision.
 - Independently validate every returned solution.
 
-## Planned experiments
+## Experimental configurations
 
 | Configuration | Variable ordering | Inference |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ The study aims to examine whether reducing the search effort also reduces runtim
 | BT-MAC | Fixed row-major | MAC |
 | BT-MRV-MAC | MRV | MAC |
 
-The dataset contains 45 verified unique puzzles: five per size (5×5, 6×6, 7×7) and density category (Easy, Medium, Hard). All six configurations use these same instances. Evaluation will include runtime, assignment count, backtrack count, and solve rate. Category names describe clue density, not verified solving difficulty.
+The dataset contains 45 verified unique puzzles: five per size (5×5, 6×6, 7×7) and density category (Easy, Medium, Hard). All six configurations use these same instances. Evaluation includes runtime, assignment count, backtrack count, and solve rate. Category names describe clue density, not verified solving difficulty.
 
 See [experimental design](docs/experimental-design.md) for the protocol and [puzzle format](data/puzzles/README.md) for the input schema.
 
@@ -63,7 +63,7 @@ python -m pip install -r requirements.txt
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The solver and tests use only the Python standard library; `requirements.txt` currently installs no third-party packages. A minimal MIT-licensed AIMA Python subset is included in the repository at exact revision `f2b817e70b5f52dbb1cdc35cf5aff209779ead77`. See the [source, dependency, license and modification record](src/futoshiki/_vendor/aima/README.md). Python 3.9+ is the syntax target; execution has been tested on Python 3.14.7.
+The solver, benchmark, numerical analysis and tests use only the Python standard library. `requirements.txt` installs Matplotlib 3.10.8 for research figures (requires Python 3.10+); Python 3.14.7 was used for this analysis. A minimal MIT-licensed AIMA Python subset is included in the repository at exact revision `f2b817e70b5f52dbb1cdc35cf5aff209779ead77`. See the [source, dependency, license and modification record](src/futoshiki/_vendor/aima/README.md). Python 3.9+ is the syntax target; execution has been tested on Python 3.14.7.
 
 ## Solve a puzzle
 
@@ -135,7 +135,7 @@ The suite regenerates all 45 puzzles and compares all 46 JSON files byte for byt
 
 Phases 1–4 implement loading, the CSP model, six AIMA search configurations, metrics, configurable timeouts, CLI selection, independent validation and reproducible dataset generation. All configurations have solved and independently validated the development example; that example remains outside the dataset and has no uniqueness claim. The dataset contains 45 puzzles with independently verified unique solutions. All 48 tests passed on Python 3.14.7. Python 3.9+ remains a syntax target, not a tested compatibility matrix.
 
-Search remains recursive and may hit Python's recursion limit on large puzzles. Cooperative deadline checks and instrumentation add overhead; runtime is not deterministic even when grids and counters are. Phase 5 implements sequential controlled benchmarking and records the complete formal experiment. Statistical analysis and final reporting remain pending. The small density-based dataset samples a restricted Latin-square family and does not establish difficulty rankings or broad generalizability.
+Search remains recursive and may hit Python's recursion limit on large puzzles. Cooperative deadline checks and instrumentation add overhead; runtime is not deterministic even when grids and counters are. Phase 5 implements sequential controlled benchmarking and records the complete formal experiment. Phase 6 provides reproducible descriptive analysis and five research figures; final LaTeX reporting remains pending. The small density-based dataset samples a restricted Latin-square family and does not establish difficulty rankings or broad generalizability.
 
 ## References and acknowledgments
 
@@ -154,6 +154,26 @@ The pilot uses nine puzzles × six configurations once. Formal defaults are all 
 
 See [the frozen protocol](results/protocol.json), [pilot observations](results/pilot/raw.csv), [formal observations](results/formal/raw.csv), [environment](results/formal/environment.json) and [preliminary counts](results/formal/summary.json). All timeout rows are retained with partial counters and measured durations; exclude these censored observations from successful-runtime summaries. Unexpected solver results stop execution after preserving the error row. The runner verifies exact coverage by rereading the final CSV. See [experimental design](docs/experimental-design.md#phase-5-controlled-benchmark) for measurement definitions and reproduction limitations.
 
-Phase 5 implementation and documentation were developed with OpenAI Codex assistance; measurements were produced by actual local execution, without editing observations. Comprehensive analysis and figures are reserved for Phase 6.
+Phase 5 implementation and documentation were developed with OpenAI Codex assistance; measurements were produced by actual local execution, without editing observations. Phase 6 analysis and figures are documented below.
 
 The completed formal experiment contains **810 runs: 807 solved, 3 timed out, 0 invalid solutions, and 0 unexpected errors**. Each expected puzzle/configuration/repetition combination occurs exactly once. All three timeouts are BT on `futo-7-hard-01` (one per repetition); the other five configurations each solved 135/135 runs. These are preliminary counts, not statistical evidence of general superiority.
+
+## Analyze the frozen results and reproduce figures
+
+From the repository root, with Python 3.10+ (tested on 3.14.7):
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+MPLCONFIGDIR=/tmp/futoshiki-mpl PYTHONPATH=src python -m futoshiki.analysis
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+For the exact package versions used to render the committed figures, install `requirements-analysis-lock.txt` instead. For numerical tables without plotting dependencies, run `PYTHONPATH=src python3 -m futoshiki.analysis --no-figures`. `--root /path/to/Futoshiki` selects a repository copy; defaults resolve to this module's repository. The analysis verifies formal raw/input/source hashes, frozen settings, exact coverage, recorded schedule and row semantics before writing outputs. It never invokes search or changes original data. It overwrites derived outputs under [results/analysis](results/analysis) and [figures](figures).
+
+The eight CSV tables preserve puzzle-level repetition medians, overall/size/density/joint summaries, matched puzzle effects and sample sizes, plus every timeout-case row. An integrity JSON records counts, hashes and counter repeatability. Five numbered research figures (runtime, assignments, backtracks, density, timeout case) are exported as vector PDF and 300 dpi PNG. See [analysis methods and findings](docs/results-analysis.md) for exact definitions and limitations. Phase 6 added eight tests; all **56 tests** passed on Python 3.14.7.
+
+The observed median paired BT→BT-FC speedup is **3.921×** on 44 shared fully solved puzzles. Adding MRV reduces median assignments but has median runtime speedups below 1 under all three inference strategies. Row-major MAC is slower than FC on all 45 puzzles despite reducing search. All five alternatives solve the BT timeout puzzle; BT-MRV-FC is fastest there at a median **5.693 ms**. These are descriptive findings for this dataset and environment, without significance claims. Timeout durations never enter successful-runtime medians; repeated timings are not independent puzzle samples. Density labels remain clue-count categories.
+
+Phase 6 code, tests, analysis prose and figures were developed with OpenAI Codex assistance using the actual formal observations. The frozen protocol, data and solver remain unchanged. The final LaTeX report has not been written.
