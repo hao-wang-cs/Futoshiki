@@ -1,0 +1,774 @@
+{
+  "schema_version": 1,
+  "generator": "cyclic-latin-clue-sampling-v1",
+  "base_seed": 452104,
+  "max_attempts": 500,
+  "max_verification_nodes": 100000,
+  "puzzles": [
+    {
+      "puzzle_id": "futo-5-easy-01",
+      "path": "5x5/easy/futo-5-easy-01.json",
+      "size": 5,
+      "difficulty": "Easy",
+      "givens": 13,
+      "inequalities": 26,
+      "seed": 5453104,
+      "uniqueness": "unique",
+      "verification_nodes": 26,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-easy-02",
+      "path": "5x5/easy/futo-5-easy-02.json",
+      "size": 5,
+      "difficulty": "Easy",
+      "givens": 13,
+      "inequalities": 26,
+      "seed": 5454104,
+      "uniqueness": "unique",
+      "verification_nodes": 26,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-easy-03",
+      "path": "5x5/easy/futo-5-easy-03.json",
+      "size": 5,
+      "difficulty": "Easy",
+      "givens": 13,
+      "inequalities": 26,
+      "seed": 5455104,
+      "uniqueness": "unique",
+      "verification_nodes": 26,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-easy-04",
+      "path": "5x5/easy/futo-5-easy-04.json",
+      "size": 5,
+      "difficulty": "Easy",
+      "givens": 13,
+      "inequalities": 26,
+      "seed": 5456104,
+      "uniqueness": "unique",
+      "verification_nodes": 26,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-easy-05",
+      "path": "5x5/easy/futo-5-easy-05.json",
+      "size": 5,
+      "difficulty": "Easy",
+      "givens": 13,
+      "inequalities": 26,
+      "seed": 5457104,
+      "uniqueness": "unique",
+      "verification_nodes": 26,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-medium-01",
+      "path": "5x5/medium/futo-5-medium-01.json",
+      "size": 5,
+      "difficulty": "Medium",
+      "givens": 9,
+      "inequalities": 20,
+      "seed": 5553104,
+      "uniqueness": "unique",
+      "verification_nodes": 26,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-medium-02",
+      "path": "5x5/medium/futo-5-medium-02.json",
+      "size": 5,
+      "difficulty": "Medium",
+      "givens": 9,
+      "inequalities": 20,
+      "seed": 5554104,
+      "uniqueness": "unique",
+      "verification_nodes": 26,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-medium-03",
+      "path": "5x5/medium/futo-5-medium-03.json",
+      "size": 5,
+      "difficulty": "Medium",
+      "givens": 9,
+      "inequalities": 20,
+      "seed": 5555104,
+      "uniqueness": "unique",
+      "verification_nodes": 27,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-medium-04",
+      "path": "5x5/medium/futo-5-medium-04.json",
+      "size": 5,
+      "difficulty": "Medium",
+      "givens": 9,
+      "inequalities": 20,
+      "seed": 5556104,
+      "uniqueness": "unique",
+      "verification_nodes": 26,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-medium-05",
+      "path": "5x5/medium/futo-5-medium-05.json",
+      "size": 5,
+      "difficulty": "Medium",
+      "givens": 9,
+      "inequalities": 20,
+      "seed": 5557104,
+      "uniqueness": "unique",
+      "verification_nodes": 26,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-hard-01",
+      "path": "5x5/hard/futo-5-hard-01.json",
+      "size": 5,
+      "difficulty": "Hard",
+      "givens": 6,
+      "inequalities": 16,
+      "seed": 5653105,
+      "uniqueness": "unique",
+      "verification_nodes": 30,
+      "attempts": 2,
+      "rejected": {
+        "multiple": 1,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-hard-02",
+      "path": "5x5/hard/futo-5-hard-02.json",
+      "size": 5,
+      "difficulty": "Hard",
+      "givens": 6,
+      "inequalities": 16,
+      "seed": 5654104,
+      "uniqueness": "unique",
+      "verification_nodes": 61,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-hard-03",
+      "path": "5x5/hard/futo-5-hard-03.json",
+      "size": 5,
+      "difficulty": "Hard",
+      "givens": 6,
+      "inequalities": 16,
+      "seed": 5655105,
+      "uniqueness": "unique",
+      "verification_nodes": 39,
+      "attempts": 2,
+      "rejected": {
+        "multiple": 1,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-hard-04",
+      "path": "5x5/hard/futo-5-hard-04.json",
+      "size": 5,
+      "difficulty": "Hard",
+      "givens": 6,
+      "inequalities": 16,
+      "seed": 5656105,
+      "uniqueness": "unique",
+      "verification_nodes": 37,
+      "attempts": 2,
+      "rejected": {
+        "multiple": 1,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-5-hard-05",
+      "path": "5x5/hard/futo-5-hard-05.json",
+      "size": 5,
+      "difficulty": "Hard",
+      "givens": 6,
+      "inequalities": 16,
+      "seed": 5657104,
+      "uniqueness": "unique",
+      "verification_nodes": 70,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-easy-01",
+      "path": "6x6/easy/futo-6-easy-01.json",
+      "size": 6,
+      "difficulty": "Easy",
+      "givens": 18,
+      "inequalities": 39,
+      "seed": 6453104,
+      "uniqueness": "unique",
+      "verification_nodes": 37,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-easy-02",
+      "path": "6x6/easy/futo-6-easy-02.json",
+      "size": 6,
+      "difficulty": "Easy",
+      "givens": 18,
+      "inequalities": 39,
+      "seed": 6454104,
+      "uniqueness": "unique",
+      "verification_nodes": 40,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-easy-03",
+      "path": "6x6/easy/futo-6-easy-03.json",
+      "size": 6,
+      "difficulty": "Easy",
+      "givens": 18,
+      "inequalities": 39,
+      "seed": 6455104,
+      "uniqueness": "unique",
+      "verification_nodes": 37,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-easy-04",
+      "path": "6x6/easy/futo-6-easy-04.json",
+      "size": 6,
+      "difficulty": "Easy",
+      "givens": 18,
+      "inequalities": 39,
+      "seed": 6456104,
+      "uniqueness": "unique",
+      "verification_nodes": 37,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-easy-05",
+      "path": "6x6/easy/futo-6-easy-05.json",
+      "size": 6,
+      "difficulty": "Easy",
+      "givens": 18,
+      "inequalities": 39,
+      "seed": 6457104,
+      "uniqueness": "unique",
+      "verification_nodes": 37,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-medium-01",
+      "path": "6x6/medium/futo-6-medium-01.json",
+      "size": 6,
+      "difficulty": "Medium",
+      "givens": 13,
+      "inequalities": 30,
+      "seed": 6553104,
+      "uniqueness": "unique",
+      "verification_nodes": 43,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-medium-02",
+      "path": "6x6/medium/futo-6-medium-02.json",
+      "size": 6,
+      "difficulty": "Medium",
+      "givens": 13,
+      "inequalities": 30,
+      "seed": 6554104,
+      "uniqueness": "unique",
+      "verification_nodes": 42,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-medium-03",
+      "path": "6x6/medium/futo-6-medium-03.json",
+      "size": 6,
+      "difficulty": "Medium",
+      "givens": 13,
+      "inequalities": 30,
+      "seed": 6555105,
+      "uniqueness": "unique",
+      "verification_nodes": 37,
+      "attempts": 2,
+      "rejected": {
+        "multiple": 1,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-medium-04",
+      "path": "6x6/medium/futo-6-medium-04.json",
+      "size": 6,
+      "difficulty": "Medium",
+      "givens": 13,
+      "inequalities": 30,
+      "seed": 6556104,
+      "uniqueness": "unique",
+      "verification_nodes": 43,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-medium-05",
+      "path": "6x6/medium/futo-6-medium-05.json",
+      "size": 6,
+      "difficulty": "Medium",
+      "givens": 13,
+      "inequalities": 30,
+      "seed": 6557104,
+      "uniqueness": "unique",
+      "verification_nodes": 37,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-hard-01",
+      "path": "6x6/hard/futo-6-hard-01.json",
+      "size": 6,
+      "difficulty": "Hard",
+      "givens": 9,
+      "inequalities": 24,
+      "seed": 6653104,
+      "uniqueness": "unique",
+      "verification_nodes": 118,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-hard-02",
+      "path": "6x6/hard/futo-6-hard-02.json",
+      "size": 6,
+      "difficulty": "Hard",
+      "givens": 9,
+      "inequalities": 24,
+      "seed": 6654108,
+      "uniqueness": "unique",
+      "verification_nodes": 63,
+      "attempts": 5,
+      "rejected": {
+        "multiple": 4,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-hard-03",
+      "path": "6x6/hard/futo-6-hard-03.json",
+      "size": 6,
+      "difficulty": "Hard",
+      "givens": 9,
+      "inequalities": 24,
+      "seed": 6655110,
+      "uniqueness": "unique",
+      "verification_nodes": 121,
+      "attempts": 7,
+      "rejected": {
+        "multiple": 6,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-hard-04",
+      "path": "6x6/hard/futo-6-hard-04.json",
+      "size": 6,
+      "difficulty": "Hard",
+      "givens": 9,
+      "inequalities": 24,
+      "seed": 6656105,
+      "uniqueness": "unique",
+      "verification_nodes": 125,
+      "attempts": 2,
+      "rejected": {
+        "multiple": 1,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-6-hard-05",
+      "path": "6x6/hard/futo-6-hard-05.json",
+      "size": 6,
+      "difficulty": "Hard",
+      "givens": 9,
+      "inequalities": 24,
+      "seed": 6657109,
+      "uniqueness": "unique",
+      "verification_nodes": 93,
+      "attempts": 6,
+      "rejected": {
+        "multiple": 5,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-easy-01",
+      "path": "7x7/easy/futo-7-easy-01.json",
+      "size": 7,
+      "difficulty": "Easy",
+      "givens": 25,
+      "inequalities": 55,
+      "seed": 7453104,
+      "uniqueness": "unique",
+      "verification_nodes": 50,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-easy-02",
+      "path": "7x7/easy/futo-7-easy-02.json",
+      "size": 7,
+      "difficulty": "Easy",
+      "givens": 25,
+      "inequalities": 55,
+      "seed": 7454104,
+      "uniqueness": "unique",
+      "verification_nodes": 50,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-easy-03",
+      "path": "7x7/easy/futo-7-easy-03.json",
+      "size": 7,
+      "difficulty": "Easy",
+      "givens": 25,
+      "inequalities": 55,
+      "seed": 7455104,
+      "uniqueness": "unique",
+      "verification_nodes": 50,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-easy-04",
+      "path": "7x7/easy/futo-7-easy-04.json",
+      "size": 7,
+      "difficulty": "Easy",
+      "givens": 25,
+      "inequalities": 55,
+      "seed": 7456104,
+      "uniqueness": "unique",
+      "verification_nodes": 50,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-easy-05",
+      "path": "7x7/easy/futo-7-easy-05.json",
+      "size": 7,
+      "difficulty": "Easy",
+      "givens": 25,
+      "inequalities": 55,
+      "seed": 7457104,
+      "uniqueness": "unique",
+      "verification_nodes": 50,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-medium-01",
+      "path": "7x7/medium/futo-7-medium-01.json",
+      "size": 7,
+      "difficulty": "Medium",
+      "givens": 17,
+      "inequalities": 42,
+      "seed": 7553104,
+      "uniqueness": "unique",
+      "verification_nodes": 56,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-medium-02",
+      "path": "7x7/medium/futo-7-medium-02.json",
+      "size": 7,
+      "difficulty": "Medium",
+      "givens": 17,
+      "inequalities": 42,
+      "seed": 7554104,
+      "uniqueness": "unique",
+      "verification_nodes": 50,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-medium-03",
+      "path": "7x7/medium/futo-7-medium-03.json",
+      "size": 7,
+      "difficulty": "Medium",
+      "givens": 17,
+      "inequalities": 42,
+      "seed": 7555104,
+      "uniqueness": "unique",
+      "verification_nodes": 157,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-medium-04",
+      "path": "7x7/medium/futo-7-medium-04.json",
+      "size": 7,
+      "difficulty": "Medium",
+      "givens": 17,
+      "inequalities": 42,
+      "seed": 7556105,
+      "uniqueness": "unique",
+      "verification_nodes": 56,
+      "attempts": 2,
+      "rejected": {
+        "multiple": 1,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-medium-05",
+      "path": "7x7/medium/futo-7-medium-05.json",
+      "size": 7,
+      "difficulty": "Medium",
+      "givens": 17,
+      "inequalities": 42,
+      "seed": 7557104,
+      "uniqueness": "unique",
+      "verification_nodes": 51,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-hard-01",
+      "path": "7x7/hard/futo-7-hard-01.json",
+      "size": 7,
+      "difficulty": "Hard",
+      "givens": 12,
+      "inequalities": 34,
+      "seed": 7653104,
+      "uniqueness": "unique",
+      "verification_nodes": 171,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-hard-02",
+      "path": "7x7/hard/futo-7-hard-02.json",
+      "size": 7,
+      "difficulty": "Hard",
+      "givens": 12,
+      "inequalities": 34,
+      "seed": 7654105,
+      "uniqueness": "unique",
+      "verification_nodes": 176,
+      "attempts": 2,
+      "rejected": {
+        "multiple": 1,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-hard-03",
+      "path": "7x7/hard/futo-7-hard-03.json",
+      "size": 7,
+      "difficulty": "Hard",
+      "givens": 12,
+      "inequalities": 34,
+      "seed": 7655105,
+      "uniqueness": "unique",
+      "verification_nodes": 75,
+      "attempts": 2,
+      "rejected": {
+        "multiple": 1,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-hard-04",
+      "path": "7x7/hard/futo-7-hard-04.json",
+      "size": 7,
+      "difficulty": "Hard",
+      "givens": 12,
+      "inequalities": 34,
+      "seed": 7656104,
+      "uniqueness": "unique",
+      "verification_nodes": 367,
+      "attempts": 1,
+      "rejected": {
+        "multiple": 0,
+        "limit": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "puzzle_id": "futo-7-hard-05",
+      "path": "7x7/hard/futo-7-hard-05.json",
+      "size": 7,
+      "difficulty": "Hard",
+      "givens": 12,
+      "inequalities": 34,
+      "seed": 7657116,
+      "uniqueness": "unique",
+      "verification_nodes": 189,
+      "attempts": 13,
+      "rejected": {
+        "multiple": 12,
+        "limit": 0,
+        "duplicate": 0
+      }
+    }
+  ]
+}

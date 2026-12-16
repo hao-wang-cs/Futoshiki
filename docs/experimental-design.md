@@ -1,4 +1,4 @@
-# Experimental design (proposed)
+# Experimental design
 
 ## Objective
 
@@ -9,12 +9,50 @@ Isolate the effects of MRV and constraint propagation, including their interacti
 - Grid size: 5, 6, 7.
 - Variable ordering: fixed row-major or MRV (deterministic row-major tie-break).
 - Inference: none, forward checking, or MAC.
-- Instance group: three planned levels of constraint density. Record given counts and inequality counts separately; define exact thresholds before benchmarking. These groups are not assumed to be actual difficulty levels.
-- Initial sample target: five distinct instances per size/group (45 instances total; 270 instance/configuration pairs before repetitions). Adjust the scope if pilot runs show it is impractical, and record any changes before the final comparison.
+- Instance group: three fixed clue-count categories named Easy, Medium and Hard, as defined below. Record givens and inequalities separately. These groups are not assumed to be actual solving difficulty levels.
+- Sample: five distinct instances per size/group (45 instances total; 270 instance/configuration pairs before repetitions). Phase 4 met this target without adjusting the counts after the feasibility pilot.
 
 ## Instance generation
 
-Generate a valid Latin square, choose given cells and neighboring inequalities consistent with that square, and save the resulting instance and seed. Avoid duplicate instances. Confirm that every puzzle is satisfiable. If the study requires standard unique-solution puzzles, check uniqueness independently before including them; otherwise disclose that multiple solutions may be possible and solve for any valid solution. Keep pilot fixtures separate from the final dataset.
+Use the committed `data/puzzles/generated/manifest.json` for every configuration, in its fixed listed order (or apply the same predeclared run-order randomization to all configurations). The development example is excluded. Every accepted instance has exactly one solution, verified independently of the six AIMA configurations.
+
+### Phase 4 generation protocol
+
+`generation.py` permutes rows, columns and symbols of the cyclic square `(r+c) mod N` using a fresh `random.Random(seed)` per candidate. It samples given cells and orthogonally adjacent edges without replacement; each sampled inequality points from the smaller to the larger source value. Clues are sorted before serialization. The existing required JSON fields are unchanged; an additional `solution` field stores the source grid for independent validation and is ignored by puzzle loading and solving.
+
+The following **exact counts** define the categories, frozen after the preliminary feasibility check. They approximate 50% / 35% / 25% given density and 65% / 50% / 40% edge density. The table, rather than a rounding rule, is authoritative. The edge universe has `2N(N−1)` members.
+
+| N | Cells | Edges | Easy givens / inequalities | Medium givens / inequalities | Hard givens / inequalities |
+| --- | --- | --- | --- | --- | --- |
+| 5 | 25 | 40 | 13 / 26 | 9 / 20 | 6 / 16 |
+| 6 | 36 | 60 | 18 / 39 | 13 / 30 | 9 / 24 |
+| 7 | 49 | 84 | 25 / 55 | 17 / 42 | 12 / 34 |
+
+The independent `uniqueness.py` enumerator uses row/column sets, direct inequality checks, ascending values and MRV with row-major ties. It does not import the CSP builder or AIMA. Every completed grid is also passed through `validate_solution`. It stops after two distinct grids; zero after exhaustive search means unsatisfiable, one after exhaustive search means unique, and two means multiple. A budget-exhausted search is `limit`, even if it found one solution. Each verification has at most **100,000 recursive entries**, including the root. This deterministic work budget avoids machine-speed-dependent acceptance; there is no wall-clock cutoff. At sizes 5–7 each entry scans at most 49 cells with at most 7 candidate values. Each puzzle slot permits at most **500 candidates**; failure raises an error rather than changing definitions or accepting an unverified puzzle.
+
+For size `N`, category index `d` (Easy=0, Medium=1, Hard=2), puzzle index `k=1..5`, and attempt offset `a=0..499`, the candidate seed is:
+
+```text
+452104 + N*1000000 + d*100000 + k*1000 + a
+```
+
+Slots are visited by increasing size, category order Easy/Medium/Hard, then puzzle index. Accept the first exhaustively unique candidate whose canonical constraint identity has not appeared before. Identity consists of size, sorted givens and sorted distinct oriented inequalities; IDs, array order and source solution metadata are ignored. Repeated inequality clues are forbidden in this dataset. The manifest records accepted seed, counts, category, uniqueness status, verification node count, attempts and rejection totals. The schedule records rejected seeds implicitly. No candidate is selected based on an experimental configuration's speed, assignment count or comparative performance.
+
+The pilot uses ten independent candidates per size/category: seed `90000000 + N*10000 + d*100 + i`, `i=0..9`. These seeds are disjoint from final-generation seeds. It tests uniqueness feasibility only, using the same 100,000-entry budget, and does not measure the six configurations. Full per-seed statuses and node counts are preserved in [generation-pilot.json](generation-pilot.json).
+
+| N | Easy unique / 10 | Medium unique / 10 | Hard unique / 10 |
+| --- | --- | --- | --- |
+| 5 | 10 | 10 | 8 |
+| 6 | 10 | 7 | 3 |
+| 7 | 10 | 10 | 1 |
+
+All other pilot candidates had multiple solutions; none were unsatisfiable or budget-limited. The largest pilot search used 440 entries. These observed yields supported retaining all nine count settings and the 45-puzzle target. Final generation examined **80 candidates**, rejecting **35 multiple-solution candidates**; no duplicates or limit results were encountered. At most 13 attempts were required for one accepted slot; the largest accepted-puzzle verification used 367 entries. These are generation checks, not formal solver benchmark results.
+
+`dataset.validate_dataset` reloads all 45 puzzles, checks exact size/category composition, clue counts, duplicate constraints, manifest metadata and seed schedule, regenerates the accepted candidate from its seed, independently validates the stored source solution, and exhaustively rechecks uniqueness. Tests additionally regenerate the entire dataset and compare all 46 JSON files byte for byte, reproducing rejected-candidate selection as well. Run generation, audit and the pilot with the root README commands; generate to a new directory to preserve the committed dataset.
+
+Reproduction was checked on Python 3.14.7 using only the standard library. Use that Python version for byte-identical reproduction; sampling/shuffling behavior is not promised across every Python release. No timestamps, timings or machine-specific paths are serialized.
+
+Limitations: row/column/symbol permutation samples a restricted family of cyclic Latin squares, not all Latin squares uniformly. Uniqueness rejection further biases the sample toward puzzles readily verified within the budget. Exact duplicate instances are excluded, but puzzles equivalent under symmetry are not explicitly excluded. Five instances per cell is a small sample. Density labels do not establish that Hard takes longer than Medium or Easy, or that any configuration is superior. Formal difficulty and runtime remain to be studied; no formal benchmarking has been performed.
 
 ## Controls
 

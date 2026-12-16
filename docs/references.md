@@ -16,3 +16,5 @@ AIMA Python is vendored as a minimal CSP subset at revision `f2b817e70b5f52dbb1c
 ## AI assistance
 
 Generative AI assisted with initial project scaffolding and documentation, and with Phase 1 & 2 AIMA integration, puzzle loading, CSP modeling, baseline solver, independent validator, correctness tests and usage documentation. AI also assisted Phase 3 configuration integration, deterministic MRV adaptations, metric/deadline instrumentation, tests and documentation. Search and propagation algorithms are attributed upstream code with local modifications recorded. No experimental results or literature-review findings were generated during these phases; Phase 3 example runs were correctness checks only.
+
+In Phase 4, Codex assisted with the seeded generator, independent bounded uniqueness enumerator, feasibility pilot, dataset production and audit, MRV regression audit, tests and documentation. Pilot yields and dataset checks were obtained by executing the code; they are not results of the planned six-configuration runtime comparison. No formal benchmark results were generated.

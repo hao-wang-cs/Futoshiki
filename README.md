@@ -32,7 +32,7 @@ The study aims to examine whether reducing the search effort also reduces runtim
 | BT-MAC | Fixed row-major | MAC |
 | BT-MRV-MAC | MRV | MAC |
 
-The initial design uses 5×5, 6×6 and 7×7 puzzles, with three planned constraint-density groups per size. All configurations will solve the same instances under comparable conditions. Evaluation will include runtime, assignment count, backtrack count, and solve rate. Constraint density is an experimental factor, not a verified measure of difficulty.
+The dataset contains 45 verified unique puzzles: five per size (5×5, 6×6, 7×7) and density category (Easy, Medium, Hard). All six configurations will use these same instances. Evaluation will include runtime, assignment count, backtrack count, and solve rate. Category names describe clue density, not verified solving difficulty.
 
 See [experimental design](docs/experimental-design.md) for the proposed protocol and [puzzle format](data/puzzles/README.md) for the input schema.
 
@@ -107,11 +107,35 @@ Tests cover loading and modeling, independent validation, all six configurations
 
 Keep puzzle instances, seeds, algorithm settings, raw measurements, and the Python/AIMA versions used for the final experiments. Store generated figures alongside the corresponding raw data. No benchmark values or performance conclusions are included until experiments have been run.
 
+## Generate and validate the dataset
+
+The committed dataset is in [data/puzzles/generated](data/puzzles/generated), with a [manifest](data/puzzles/generated/manifest.json). Each category has exactly the following numbers of givens / inequalities:
+
+| Size | Easy | Medium | Hard |
+| --- | --- | --- | --- |
+| 5×5 | 13 / 26 | 9 / 20 | 6 / 16 |
+| 6×6 | 18 / 39 | 13 / 30 | 9 / 24 |
+| 7×7 | 25 / 55 | 17 / 42 | 12 / 34 |
+
+Inequalities are sampled from the `2N(N−1)` orthogonally adjacent edges. Given cells and edges are sampled without replacement from a Latin square randomized by row, column and symbol permutations. Only candidates with exactly one independently enumerated solution are accepted. The first acceptable candidate is used; no experimental algorithm performance is consulted.
+
+From the repository root:
+
+```bash
+PYTHONPATH=src python3 -m futoshiki.dataset validate data/puzzles/generated
+# New paths are required to avoid overwriting existing data:
+PYTHONPATH=src python3 -m futoshiki.dataset generate /tmp/futoshiki-reproduction
+PYTHONPATH=src python3 -m futoshiki.dataset pilot /tmp/futoshiki-pilot.json
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
+The suite regenerates all 45 puzzles and compares all 46 JSON files byte for byte with the committed dataset. The independent audit checks counts, IDs, seed schedule, stored source solutions, exact-instance duplicates and uniqueness. It does not use AIMA search or collect formal runtime measurements. See the [generation protocol and pilot outcomes](docs/experimental-design.md#phase-4-generation-protocol) for fixed seeds, budgets, acceptance rules and limitations.
+
 ## Project status
 
-Phases 1–3 implement loading, the CSP model, six AIMA search configurations, metrics, configurable timeouts, CLI selection and independent validation. All configurations have solved and independently validated the development example; it has no uniqueness claim. The 31-test suite passed on Python 3.14.7. Python 3.9+ remains a syntax target, not a tested compatibility matrix.
+Phases 1–4 implement loading, the CSP model, six AIMA search configurations, metrics, configurable timeouts, CLI selection, independent validation and reproducible dataset generation. All configurations have solved and independently validated the development example; that example remains outside the dataset and has no uniqueness claim. The dataset contains 45 puzzles with independently verified unique solutions. All 43 tests passed on Python 3.14.7. Python 3.9+ remains a syntax target, not a tested compatibility matrix.
 
-Search remains recursive and may hit Python's recursion limit on large puzzles. Cooperative deadline checks and instrumentation add overhead; runtime is not deterministic even when grids and counters are. Dataset generation, formal benchmarking, experiment recording/aggregation and final analysis remain pending. No full experimental dataset or benchmark results were generated in this phase.
+Search remains recursive and may hit Python's recursion limit on large puzzles. Cooperative deadline checks and instrumentation add overhead; runtime is not deterministic even when grids and counters are. Formal benchmarking, experiment recording/aggregation and final analysis remain pending. No formal benchmark has been run. The small density-based dataset samples a restricted Latin-square family and does not establish difficulty rankings or broad generalizability.
 
 ## References and acknowledgments
 

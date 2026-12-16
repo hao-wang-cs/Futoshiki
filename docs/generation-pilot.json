@@ -1,0 +1,592 @@
+{
+  "candidates_per_group": 10,
+  "node_limit": 100000,
+  "seed_formula": "90000000 + size*10000 + category_index*100 + i; i=0..9; category_index=Easy:0, Medium:1, Hard:2",
+  "results": [
+    {
+      "size": 5,
+      "difficulty": "Easy",
+      "givens": 13,
+      "inequalities": 26,
+      "outcomes": {
+        "unique": 10,
+        "multiple": 0,
+        "unsatisfiable": 0,
+        "limit": 0
+      },
+      "max_nodes": 26,
+      "candidates": [
+        {
+          "seed": 90050000,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050001,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050002,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050003,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050004,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050005,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050006,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050007,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050008,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050009,
+          "status": "unique",
+          "nodes": 26
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "difficulty": "Medium",
+      "givens": 9,
+      "inequalities": 20,
+      "outcomes": {
+        "unique": 10,
+        "multiple": 0,
+        "unsatisfiable": 0,
+        "limit": 0
+      },
+      "max_nodes": 29,
+      "candidates": [
+        {
+          "seed": 90050100,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050101,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050102,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050103,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050104,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050105,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050106,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050107,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050108,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050109,
+          "status": "unique",
+          "nodes": 29
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "difficulty": "Hard",
+      "givens": 6,
+      "inequalities": 16,
+      "outcomes": {
+        "unique": 8,
+        "multiple": 2,
+        "unsatisfiable": 0,
+        "limit": 0
+      },
+      "max_nodes": 78,
+      "candidates": [
+        {
+          "seed": 90050200,
+          "status": "unique",
+          "nodes": 35
+        },
+        {
+          "seed": 90050201,
+          "status": "unique",
+          "nodes": 30
+        },
+        {
+          "seed": 90050202,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050203,
+          "status": "multiple",
+          "nodes": 35
+        },
+        {
+          "seed": 90050204,
+          "status": "multiple",
+          "nodes": 34
+        },
+        {
+          "seed": 90050205,
+          "status": "unique",
+          "nodes": 35
+        },
+        {
+          "seed": 90050206,
+          "status": "unique",
+          "nodes": 78
+        },
+        {
+          "seed": 90050207,
+          "status": "unique",
+          "nodes": 26
+        },
+        {
+          "seed": 90050208,
+          "status": "unique",
+          "nodes": 49
+        },
+        {
+          "seed": 90050209,
+          "status": "unique",
+          "nodes": 38
+        }
+      ]
+    },
+    {
+      "size": 6,
+      "difficulty": "Easy",
+      "givens": 18,
+      "inequalities": 39,
+      "outcomes": {
+        "unique": 10,
+        "multiple": 0,
+        "unsatisfiable": 0,
+        "limit": 0
+      },
+      "max_nodes": 38,
+      "candidates": [
+        {
+          "seed": 90060000,
+          "status": "unique",
+          "nodes": 37
+        },
+        {
+          "seed": 90060001,
+          "status": "unique",
+          "nodes": 37
+        },
+        {
+          "seed": 90060002,
+          "status": "unique",
+          "nodes": 37
+        },
+        {
+          "seed": 90060003,
+          "status": "unique",
+          "nodes": 37
+        },
+        {
+          "seed": 90060004,
+          "status": "unique",
+          "nodes": 38
+        },
+        {
+          "seed": 90060005,
+          "status": "unique",
+          "nodes": 37
+        },
+        {
+          "seed": 90060006,
+          "status": "unique",
+          "nodes": 37
+        },
+        {
+          "seed": 90060007,
+          "status": "unique",
+          "nodes": 38
+        },
+        {
+          "seed": 90060008,
+          "status": "unique",
+          "nodes": 37
+        },
+        {
+          "seed": 90060009,
+          "status": "unique",
+          "nodes": 37
+        }
+      ]
+    },
+    {
+      "size": 6,
+      "difficulty": "Medium",
+      "givens": 13,
+      "inequalities": 30,
+      "outcomes": {
+        "unique": 7,
+        "multiple": 3,
+        "unsatisfiable": 0,
+        "limit": 0
+      },
+      "max_nodes": 53,
+      "candidates": [
+        {
+          "seed": 90060100,
+          "status": "unique",
+          "nodes": 40
+        },
+        {
+          "seed": 90060101,
+          "status": "unique",
+          "nodes": 37
+        },
+        {
+          "seed": 90060102,
+          "status": "unique",
+          "nodes": 40
+        },
+        {
+          "seed": 90060103,
+          "status": "unique",
+          "nodes": 38
+        },
+        {
+          "seed": 90060104,
+          "status": "unique",
+          "nodes": 40
+        },
+        {
+          "seed": 90060105,
+          "status": "multiple",
+          "nodes": 41
+        },
+        {
+          "seed": 90060106,
+          "status": "multiple",
+          "nodes": 53
+        },
+        {
+          "seed": 90060107,
+          "status": "unique",
+          "nodes": 37
+        },
+        {
+          "seed": 90060108,
+          "status": "multiple",
+          "nodes": 41
+        },
+        {
+          "seed": 90060109,
+          "status": "unique",
+          "nodes": 44
+        }
+      ]
+    },
+    {
+      "size": 6,
+      "difficulty": "Hard",
+      "givens": 9,
+      "inequalities": 24,
+      "outcomes": {
+        "unique": 3,
+        "multiple": 7,
+        "unsatisfiable": 0,
+        "limit": 0
+      },
+      "max_nodes": 152,
+      "candidates": [
+        {
+          "seed": 90060200,
+          "status": "multiple",
+          "nodes": 151
+        },
+        {
+          "seed": 90060201,
+          "status": "multiple",
+          "nodes": 71
+        },
+        {
+          "seed": 90060202,
+          "status": "multiple",
+          "nodes": 66
+        },
+        {
+          "seed": 90060203,
+          "status": "multiple",
+          "nodes": 79
+        },
+        {
+          "seed": 90060204,
+          "status": "multiple",
+          "nodes": 152
+        },
+        {
+          "seed": 90060205,
+          "status": "multiple",
+          "nodes": 141
+        },
+        {
+          "seed": 90060206,
+          "status": "unique",
+          "nodes": 84
+        },
+        {
+          "seed": 90060207,
+          "status": "multiple",
+          "nodes": 45
+        },
+        {
+          "seed": 90060208,
+          "status": "unique",
+          "nodes": 92
+        },
+        {
+          "seed": 90060209,
+          "status": "unique",
+          "nodes": 55
+        }
+      ]
+    },
+    {
+      "size": 7,
+      "difficulty": "Easy",
+      "givens": 25,
+      "inequalities": 55,
+      "outcomes": {
+        "unique": 10,
+        "multiple": 0,
+        "unsatisfiable": 0,
+        "limit": 0
+      },
+      "max_nodes": 67,
+      "candidates": [
+        {
+          "seed": 90070000,
+          "status": "unique",
+          "nodes": 50
+        },
+        {
+          "seed": 90070001,
+          "status": "unique",
+          "nodes": 67
+        },
+        {
+          "seed": 90070002,
+          "status": "unique",
+          "nodes": 50
+        },
+        {
+          "seed": 90070003,
+          "status": "unique",
+          "nodes": 50
+        },
+        {
+          "seed": 90070004,
+          "status": "unique",
+          "nodes": 50
+        },
+        {
+          "seed": 90070005,
+          "status": "unique",
+          "nodes": 50
+        },
+        {
+          "seed": 90070006,
+          "status": "unique",
+          "nodes": 50
+        },
+        {
+          "seed": 90070007,
+          "status": "unique",
+          "nodes": 50
+        },
+        {
+          "seed": 90070008,
+          "status": "unique",
+          "nodes": 50
+        },
+        {
+          "seed": 90070009,
+          "status": "unique",
+          "nodes": 50
+        }
+      ]
+    },
+    {
+      "size": 7,
+      "difficulty": "Medium",
+      "givens": 17,
+      "inequalities": 42,
+      "outcomes": {
+        "unique": 10,
+        "multiple": 0,
+        "unsatisfiable": 0,
+        "limit": 0
+      },
+      "max_nodes": 64,
+      "candidates": [
+        {
+          "seed": 90070100,
+          "status": "unique",
+          "nodes": 51
+        },
+        {
+          "seed": 90070101,
+          "status": "unique",
+          "nodes": 62
+        },
+        {
+          "seed": 90070102,
+          "status": "unique",
+          "nodes": 57
+        },
+        {
+          "seed": 90070103,
+          "status": "unique",
+          "nodes": 50
+        },
+        {
+          "seed": 90070104,
+          "status": "unique",
+          "nodes": 50
+        },
+        {
+          "seed": 90070105,
+          "status": "unique",
+          "nodes": 50
+        },
+        {
+          "seed": 90070106,
+          "status": "unique",
+          "nodes": 50
+        },
+        {
+          "seed": 90070107,
+          "status": "unique",
+          "nodes": 50
+        },
+        {
+          "seed": 90070108,
+          "status": "unique",
+          "nodes": 56
+        },
+        {
+          "seed": 90070109,
+          "status": "unique",
+          "nodes": 64
+        }
+      ]
+    },
+    {
+      "size": 7,
+      "difficulty": "Hard",
+      "givens": 12,
+      "inequalities": 34,
+      "outcomes": {
+        "unique": 1,
+        "multiple": 9,
+        "unsatisfiable": 0,
+        "limit": 0
+      },
+      "max_nodes": 440,
+      "candidates": [
+        {
+          "seed": 90070200,
+          "status": "multiple",
+          "nodes": 139
+        },
+        {
+          "seed": 90070201,
+          "status": "multiple",
+          "nodes": 182
+        },
+        {
+          "seed": 90070202,
+          "status": "multiple",
+          "nodes": 325
+        },
+        {
+          "seed": 90070203,
+          "status": "multiple",
+          "nodes": 157
+        },
+        {
+          "seed": 90070204,
+          "status": "multiple",
+          "nodes": 79
+        },
+        {
+          "seed": 90070205,
+          "status": "multiple",
+          "nodes": 279
+        },
+        {
+          "seed": 90070206,
+          "status": "unique",
+          "nodes": 310
+        },
+        {
+          "seed": 90070207,
+          "status": "multiple",
+          "nodes": 178
+        },
+        {
+          "seed": 90070208,
+          "status": "multiple",
+          "nodes": 102
+        },
+        {
+          "seed": 90070209,
+          "status": "multiple",
+          "nodes": 440
+        }
+      ]
+    }
+  ]
+}
