@@ -1,0 +1,14 @@
+{
+  "id": "example_5x5",
+  "size": 5,
+  "givens": [
+    {"cell": [0, 0], "value": 1},
+    {"cell": [1, 2], "value": 4},
+    {"cell": [4, 3], "value": 3}
+  ],
+  "inequalities": [
+    {"less": [0, 0], "greater": [0, 1]},
+    {"less": [1, 4], "greater": [0, 4]},
+    {"less": [3, 2], "greater": [3, 1]}
+  ]
+}

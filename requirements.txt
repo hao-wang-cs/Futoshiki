@@ -1,0 +1,3 @@
+# Initial plotting dependency; pin the tested version for the final experiments.
+matplotlib>=3.7,<4
+# Add AIMA Python and its required dependencies after selecting an upstream revision.
