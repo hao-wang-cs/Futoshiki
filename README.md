@@ -8,7 +8,7 @@ Futoshiki is a logic puzzle on an N × N grid. Each row and column must contain 
 
 ## Research question
 
-How do variable-ordering heuristics and constraint propagation affect the efficiency of solving Futoshiki puzzles of different sizes and difficulty levels?
+How do variable-ordering heuristics and constraint propagation affect the efficiency of solving Futoshiki puzzles of different sizes and clue densities?
 
 The study aims to examine whether reducing the search effort also reduces runtime, and how the trade-off changes as the puzzle size and constraint density vary.
 
@@ -133,13 +133,13 @@ The suite regenerates all 45 puzzles and compares all 46 JSON files byte for byt
 
 ## Project status
 
-Phases 1–4 implement loading, the CSP model, six AIMA search configurations, metrics, configurable timeouts, CLI selection, independent validation and reproducible dataset generation. All configurations have solved and independently validated the development example; that example remains outside the dataset and has no uniqueness claim. The dataset contains 45 puzzles with independently verified unique solutions. All 48 tests passed on Python 3.14.7. Python 3.9+ remains a syntax target, not a tested compatibility matrix.
+Phases 1–4 implemented loading, the CSP model, six AIMA search configurations, metrics, configurable timeouts, CLI selection, independent validation and reproducible dataset generation. All configurations have solved and independently validated the development example; that example remains outside the dataset and has no uniqueness claim. The dataset contains 45 puzzles with independently verified unique solutions. The earlier implementation phases passed 48 tests; the completed project passes 56 tests on Python 3.14.7. Python 3.9+ remains a syntax target, not a tested compatibility matrix.
 
-Search remains recursive and may hit Python's recursion limit on large puzzles. Cooperative deadline checks and instrumentation add overhead; runtime is not deterministic even when grids and counters are. Phase 5 implements sequential controlled benchmarking and records the complete formal experiment. Phase 6 provides reproducible descriptive analysis and five research figures; final LaTeX reporting remains pending. The small density-based dataset samples a restricted Latin-square family and does not establish difficulty rankings or broad generalizability.
+Search remains recursive and may hit Python's recursion limit on large puzzles. Cooperative deadline checks and instrumentation add overhead; runtime is not deterministic even when grids and counters are. Phase 5 implements sequential controlled benchmarking and records the complete formal experiment. Phase 6 provides reproducible descriptive analysis and five research figures; the final report has been completed separately from this code repository. The small density-based dataset samples a restricted Latin-square family and does not establish difficulty rankings or broad generalizability.
 
 ## References and acknowledgments
 
-See [research references and software attribution](docs/references.md). The final report will include a full bibliography and a description of any generative AI assistance actually used.
+See [research references and software attribution](docs/references.md). The final report includes a full bibliography and a description of the generative AI assistance used.
 
 **Author:** Hao Wang
 
@@ -176,4 +176,4 @@ The eight CSV tables preserve puzzle-level repetition medians, overall/size/dens
 
 The observed median paired BT→BT-FC speedup is **3.921×** on 44 shared fully solved puzzles. Adding MRV reduces median assignments but has median runtime speedups below 1 under all three inference strategies. Row-major MAC is slower than FC on all 45 puzzles despite reducing search. All five alternatives solve the BT timeout puzzle; BT-MRV-FC is fastest there at a median **5.693 ms**. These are descriptive findings for this dataset and environment, without significance claims. Timeout durations never enter successful-runtime medians; repeated timings are not independent puzzle samples. Density labels remain clue-count categories.
 
-Phase 6 code, tests, analysis prose and figures were developed with OpenAI Codex assistance using the actual formal observations. The frozen protocol, data and solver remain unchanged. The final LaTeX report has not been written.
+Phase 6 code, tests, analysis prose and figures were developed with OpenAI Codex assistance using the actual formal observations. The frozen protocol, data and solver remain unchanged. The final LaTeX report has been completed separately from this code repository.
